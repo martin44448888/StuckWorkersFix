@@ -1,0 +1,89 @@
+<Publish>
+	<!--Id must be set in order to update existed mod. it is not required for publishing mod for the first time-->
+	<ModId Value="166839" />
+	<!--Name of the mod to display to players-->
+	<DisplayName Value="Stuck Workers Fix" />
+	<!--Short description of the mod-->
+	<ShortDescription Value="Fixes the base-game bug where cims get stuck forever &quot;going to work&quot;: they go home, to school or to their real job again. Includes a scan to see how many your city has." />
+	<!--Long description of the mod. Single line or multi line. Supports minimal markdown subset-->
+	<LongDescription>
+A small fix mod for a base-game bug: citizens who get stuck "going to work" and never move again. A passion project; I run it in my own 160k city.
+
+Just load your city and unpause: the fix runs automatically. Buttons and toggles are under Options, Stuck Workers Fix.
+
+**The bug**
+
+When a cim heads to work, the game gives them a "going to work" label until they arrive. If they lose that job during the trip (laid off, the company closes, or they leave the job to enroll in school), the label is never cleared when they arrive. Every part of the game that hands a cim their next task (go home, go shopping, go to school, go to a new job) skips anyone still carrying a travel label. So the cim just stands in whatever building they ended up in, for good. A leftover "working" label after the job is gone does the same.
+
+The pool of stuck workers grows the longer you play. Reported on the Paradox bug forum: https://forum.paradoxplaza.com/forum/threads/citizens-who-lose-their-job-at-the-start-of-a-commute-stay-goingtowork-forever-they-never-make-another-trip-get-rehired-and-pile-up-until-the-sav.1948335/
+
+
+**What to expect without the mod (what vanilla currently does)**
+
+- A growing number of cims standing in buildings doing nothing: at a workplace that isn't theirs, at a school, at home, wherever the trip ended.
+- Students among them stop going to school; employed ones who got rehired can hold a job they never show up for.
+- When you load a save, the game clears all these labels in one go (its own load cleanup does exactly what this mod does). The whole backlog is released at once, which is the burst of cims heading home, to school and to work in the first in-game hours after loading.
+
+**You don't strictly need this mod**
+
+The game fixes itself every time a save is loaded. If you play short sessions, the pool never gets big. The mod is for long sessions and large cities, where the pool keeps growing until the next load, and for players who like seeing what their city is doing.
+
+**What the mod does**
+
+It removes the leftover label, the same thing the game does on load, just while you play. No teleporting, no deleting cims: the game then sends them home, to school or to their actual job, like everyone else.
+
+- **Release stuck citizens now**: a button in the options.
+- **Release stuck citizens automatically** (on by default): every ~2 in-game hours, so the stuck pool never builds up.
+
+**Who gets released**
+
+Cims with no job still labelled "going to work" or "working" and standing in a building, and cims with a job who have been standing still with a "going to work" label for over an in-game hour. Tracking starts when the city loads, so cims with a job are picked up from the second scan on.
+
+**With the mod: my experience**
+
+After a long session with automatic release on, I saved, loaded the save later, and the game just carried on without the usual churn on load. That makes sense (nothing was left for the load cleanup to release), but it's one player's impression, so try it yourself.
+
+The first time you release in a session that has been running a long time, expect a small version of the load burst as the backlog heads off.
+
+**Diagnose**
+- **Scan now**: counts stuck cims and where your workers are right now (at work, on the way, stuck, at home on or off shift, asleep, out). A one-line summary shows under Last result (reopen the options to refresh), and the full report goes to the log.
+- **Detailed log** (off by default): every ~2 in-game hours, writes a full report to the StuckWorkersFix log in the game's Logs folder, so you can follow how the stuck pool grows over time. For the numbers nerds; a long session can grow the log by several hundred KB. With it off, the mod keeps the log quiet (Scan now still writes its report).
+
+**Safe to add and remove**
+
+Nothing is stored in your save; everything the mod tracks lives in memory and resets on every load. Add or remove it any time. If you remove it, any stuck cims stay stuck until your next load, which clears them anyway.
+
+**Game versions**
+
+The fix only runs on game versions I've checked: 1.6.2f1, the 1.6.3f1 beta and 1.6.4f1. On a new patch the fix buttons grey out until I've rechecked whether Paradox fixed the bug and updated the mod. Scanning keeps working.
+
+**Under the hood**
+
+Reads each citizen's travel label, job and current building. The fix removes the leftover travel label from stuck citizens. It doesn't replace any game system. Mods that rewrite citizen schedules or trip logic could interact with it; with everything else it should be harmless.
+
+A Guide tab in the mod's options explains it all in-game.
+
+Enjoy!
+This mod was created with the assistance of AI.
+	</LongDescription>
+	<!--Thumbnail-->
+	<Thumbnail Value="Properties/Thumbnail.png" />
+	<!--Screenshot, can be set multiple times-->
+	<Screenshot Value="Properties/Screenshot.png" />
+	<!--Tag, can be set multiple times-->
+	<Tag Value="Code Mod" />
+	<!--Link to the forum post where the mod can be discussed-->
+	<ForumLink Value="https://forum.paradoxplaza.com/forum/threads/stuck-workers-fix.1949264/" />
+	<!--Version of the mod-->
+	<ModVersion Value="1.0.1" />
+	<!--Recommended version of the base game to use the mod-->
+	<GameVersion Value="1.6.*" />
+	<!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
+	<ChangeLog>
+- 1.0.1: Now runs on game version 1.6.4f1. I checked the new game code: the patch didn't touch the code behind this bug, so the fix is still needed. Nothing else changed.
+	</ChangeLog>
+	<!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme"-->
+	<ExternalLink Type="kofi" Url="https://ko-fi.com/martin44448888" />
+	<!--Supported values Public, Private, Unlisted-->
+	<AccessLevel Value="Public" />
+</Publish>
