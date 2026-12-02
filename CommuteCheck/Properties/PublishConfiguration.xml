@@ -55,7 +55,7 @@ Nothing is stored in your save; everything the mod tracks lives in memory and re
 
 **Game versions**
 
-The fix only runs on game versions I've checked: 1.6.2f1, the 1.6.3f1 beta and 1.6.4f1. On a new patch the fix buttons grey out until I've rechecked whether Paradox fixed the bug and updated the mod. Scanning keeps working.
+The fix only runs on game versions I've checked: 1.6.2f1, the 1.6.3f1 beta, 1.6.4f1 and 1.7.0f1. On a new patch the fix buttons grey out until I've rechecked whether Paradox fixed the bug and updated the mod. Scanning keeps working.
 
 **Under the hood**
 
@@ -75,15 +75,16 @@ This mod was created with the assistance of AI.
 	<!--Link to the forum post where the mod can be discussed-->
 	<ForumLink Value="https://forum.paradoxplaza.com/forum/threads/stuck-workers-fix.1949264/" />
 	<!--Version of the mod-->
-	<ModVersion Value="1.0.1" />
+	<ModVersion Value="1.0.2" />
 	<!--Recommended version of the base game to use the mod-->
-	<GameVersion Value="1.6.*" />
+	<GameVersion Value="1.7.*" />
 	<!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 	<ChangeLog>
-- 1.0.1: Now runs on game version 1.6.4f1. I checked the new game code: the patch didn't touch the code behind this bug, so the fix is still needed. Nothing else changed.
+- 1.0.2: Now runs on game version 1.7.0f1. I checked the new game code: the Park Adventures update didn't touch the code behind this bug, so the fix is still needed. Nothing else changed.
 	</ChangeLog>
 	<!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme"-->
 	<ExternalLink Type="kofi" Url="https://ko-fi.com/martin44448888" />
+	<ExternalLink Type="github" Url="https://github.com/martin44448888/StuckWorkersFix" />
 	<!--Supported values Public, Private, Unlisted-->
 	<AccessLevel Value="Public" />
 </Publish>

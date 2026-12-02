@@ -13,7 +13,7 @@ namespace CommuteCheck
 
         // The fix only runs on the game versions this build was checked against. After a game patch,
         // re-test (Paradox may have fixed the bug), update this list, and rebuild. Scan always works.
-        public static readonly string[] kSupportedGameVersions = { "1.6.2f1", "1.6.3f1", "1.6.4f1" };
+        public static readonly string[] kSupportedGameVersions = { "1.6.2f1", "1.6.3f1", "1.6.4f1", "1.7.0f1" };
         public static string RunningGameVersion { get; private set; } = "?";
         public static bool VersionSupported { get; private set; }
 
